@@ -20,4 +20,13 @@ describe('App', () => {
     expect(screen.getByText('Column 0 is full. Red, choose another column.')).toBeTruthy();
     expect(screen.getByText("Red's turn")).toBeTruthy();
   });
+
+  it('announces the winner and stops accepting moves', () => {
+    render(<App />);
+    for (const col of [3, 3, 4, 4, 5, 5, 6, 0]) {
+      fireEvent.click(screen.getByLabelText(new RegExp(`^Column ${col}, row 5`)));
+    }
+    expect(screen.getByText('Red wins!')).toBeTruthy();
+    expect(screen.getByLabelText('Column 0, row 0: empty')).toBeTruthy();
+  });
 });
