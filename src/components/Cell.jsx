@@ -8,6 +8,8 @@ export default function Cell({ col, row, disc, isWinning, onClick }) {
       style={{ '--fall': 6 - row }}
       aria-label={`Column ${col}, row ${row}: ${disc ?? 'empty'}${winText}`}
       onClick={() => onClick(col)}
-    />
+    >
+      {disc && <span key={disc} className={`disc ${disc}`} aria-hidden="true" />}
+    </button>
   );
 }
