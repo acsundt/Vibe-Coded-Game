@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1796316593952" clover="3.2.0">
+  <project timestamp="1796316593952" name="All files">
+    <metrics statements="89" coveredstatements="88" conditionals="74" coveredconditionals="72" methods="36" coveredmethods="35" elements="199" coveredelements="195" complexity="0" loc="89" ncloc="89" packages="3" files="9" classes="9"/>
+    <package name="src">
+      <metrics statements="25" coveredstatements="24" conditionals="18" coveredconditionals="18" methods="8" coveredmethods="7"/>
+      <file name="App.jsx" path="C:\Users\brend\OneDrive - Loyola University Maryland\Senior\Fall\Software Engineering\Vibe Code\Vibe-Coded-Game\src\App.jsx">
+        <metrics statements="25" coveredstatements="24" conditionals="18" coveredconditionals="18" methods="8" coveredmethods="7"/>
+        <line num="10" count="45" type="stmt"/>
+        <line num="11" count="45" type="stmt"/>
+        <line num="12" count="45" type="stmt"/>
+        <line num="13" count="45" type="stmt"/>
+        <line num="14" count="45" type="stmt"/>
+        <line num="17" count="45" type="stmt"/>
+        <line num="18" count="9" type="cond" truecount="2" falsecount="0"/>
+        <line num="19" count="2" type="stmt"/>
+        <line num="20" count="2" type="stmt"/>
+        <line num="24" count="38" type="cond" truecount="4" falsecount="0"/>
+        <line num="26" count="36" type="cond" truecount="2" falsecount="0"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="28" count="1" type="stmt"/>
+        <line num="30" count="35" type="stmt"/>
+        <line num="31" count="35" type="stmt"/>
+        <line num="32" count="35" type="stmt"/>
+        <line num="33" count="35" type="stmt"/>
+        <line num="38" count="2" type="stmt"/>
+        <line num="39" count="14" type="stmt"/>
+        <line num="40" count="14" type="stmt"/>
+        <line num="46" count="2" type="stmt"/>
+        <line num="47" count="2" type="stmt"/>
+        <line num="48" count="2" type="stmt"/>
+        <line num="51" count="45" type="stmt"/>
+        <line num="59" count="0" type="stmt"/>
+      </file>
+    </package>
+    <package name="src.components">
+      <metrics statements="31" coveredstatements="31" conditionals="33" coveredconditionals="31" methods="15" coveredmethods="15"/>
+      <file name="Board.jsx" path="C:\Users\brend\OneDrive - Loyola University Maryland\Senior\Fall\Software Engineering\Vibe Code\Vibe-Coded-Game\src\components\Board.jsx">
+        <metrics statements="18" coveredstatements="18" conditionals="13" coveredconditionals="13" methods="7" coveredmethods="7"/>
+        <line num="6" count="50" type="stmt"/>
+        <line num="7" count="50" type="stmt"/>
+        <line num="8" count="50" type="cond" truecount="2" falsecount="0"/>
+        <line num="9" count="50" type="stmt"/>
+        <line num="10" count="50" type="stmt"/>
+        <line num="11" count="50" type="stmt"/>
+        <line num="12" count="50" type="stmt"/>
+        <line num="13" count="50" type="stmt"/>
+        <line num="14" count="50" type="stmt"/>
+        <line num="16" count="50" type="stmt"/>
+        <line num="17" count="300" type="stmt"/>
+        <line num="18" count="2100" type="stmt"/>
+        <line num="33" count="2100" type="stmt"/>
+        <line num="38" count="50" type="stmt"/>
+        <line num="40" count="1" type="stmt"/>
+        <line num="46" count="14" type="stmt"/>
+        <line num="68" count="2100" type="stmt"/>
+        <line num="75" count="2100" type="stmt"/>
+      </file>
+      <file name="Cell.jsx" path="C:\Users\brend\OneDrive - Loyola University Maryland\Senior\Fall\Software Engineering\Vibe Code\Vibe-Coded-Game\src\components\Cell.jsx">
+        <metrics statements="7" coveredstatements="7" conditionals="10" coveredconditionals="10" methods="5" coveredmethods="5"/>
+        <line num="2" count="2100" type="cond" truecount="4" falsecount="0"/>
+        <line num="3" count="2100" type="cond" truecount="2" falsecount="0"/>
+        <line num="5" count="2100" type="stmt"/>
+        <line num="10" count="38" type="stmt"/>
+        <line num="11" count="2" type="stmt"/>
+        <line num="12" count="1" type="stmt"/>
+        <line num="13" count="1" type="stmt"/>
+      </file>
+      <file name="Scoreboard.jsx" path="C:\Users\brend\OneDrive - Loyola University Maryland\Senior\Fall\Software Engineering\Vibe Code\Vibe-Coded-Game\src\components\Scoreboard.jsx">
+        <metrics statements="2" coveredstatements="2" conditionals="2" coveredconditionals="2" methods="2" coveredmethods="2"/>
+        <line num="4" count="45" type="stmt"/>
+        <line num="7" count="90" type="stmt"/>
+      </file>
+      <file name="Status.jsx" path="C:\Users\brend\OneDrive - Loyola University Maryland\Senior\Fall\Software Engineering\Vibe Code\Vibe-Coded-Game\src\components\Status.jsx">
+        <metrics statements="4" coveredstatements="4" conditionals="8" coveredconditionals="6" methods="1" coveredmethods="1"/>
+        <line num="4" count="45" type="stmt"/>
+        <line num="5" count="45" type="cond" truecount="2" falsecount="0"/>
+        <line num="6" count="45" type="cond" truecount="1" falsecount="1"/>
+        <line num="8" count="45" type="cond" truecount="3" falsecount="1"/>
+      </file>
+    </package>
+    <package name="src.game">
+      <metrics statements="33" coveredstatements="33" conditionals="23" coveredconditionals="23" methods="13" coveredmethods="13"/>
+      <file name="constants.js" path="C:\Users\brend\OneDrive - Loyola University Maryland\Senior\Fall\Software Engineering\Vibe Code\Vibe-Coded-Game\src\game\constants.js">
+        <metrics statements="5" coveredstatements="5" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+        <line num="1" count="3" type="stmt"/>
+        <line num="2" count="3" type="stmt"/>
+        <line num="3" count="3" type="stmt"/>
+        <line num="4" count="3" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
+      </file>
+      <file name="logic.js" path="C:\Users\brend\OneDrive - Loyola University Maryland\Senior\Fall\Software Engineering\Vibe Code\Vibe-Coded-Game\src\game\logic.js">
+        <metrics statements="11" coveredstatements="11" conditionals="12" coveredconditionals="12" methods="6" coveredmethods="6"/>
+        <line num="7" count="21" type="stmt"/>
+        <line num="8" count="147" type="stmt"/>
+        <line num="17" count="146" type="stmt"/>
+        <line num="21" count="287" type="cond" truecount="2" falsecount="0"/>
+        <line num="27" count="110" type="cond" truecount="4" falsecount="0"/>
+        <line num="29" count="108" type="stmt"/>
+        <line num="30" count="756" type="stmt"/>
+        <line num="31" count="108" type="stmt"/>
+        <line num="34" count="108" type="stmt"/>
+        <line num="35" count="108" type="cond" truecount="2" falsecount="0"/>
+        <line num="37" count="110" type="stmt"/>
+      </file>
+      <file name="score.js" path="C:\Users\brend\OneDrive - Loyola University Maryland\Senior\Fall\Software Engineering\Vibe Code\Vibe-Coded-Game\src\game\score.js">
+        <metrics statements="2" coveredstatements="2" conditionals="2" coveredconditionals="2" methods="2" coveredmethods="2"/>
+        <line num="4" count="8" type="stmt"/>
+        <line num="9" count="37" type="cond" truecount="2" falsecount="0"/>
+      </file>
+      <file name="winner.js" path="C:\Users\brend\OneDrive - Loyola University Maryland\Senior\Fall\Software Engineering\Vibe Code\Vibe-Coded-Game\src\game\winner.js">
+        <metrics statements="15" coveredstatements="15" conditionals="9" coveredconditionals="9" methods="5" coveredmethods="5"/>
+        <line num="5" count="2" type="stmt"/>
+        <line num="14" count="864" type="stmt"/>
+        <line num="15" count="864" type="stmt"/>
+        <line num="16" count="864" type="stmt"/>
+        <line num="17" count="864" type="stmt"/>
+        <line num="18" count="864" type="cond" truecount="5" falsecount="0"/>
+        <line num="19" count="114" type="stmt"/>
+        <line num="20" count="114" type="stmt"/>
+        <line num="21" count="114" type="stmt"/>
+        <line num="23" count="864" type="stmt"/>
+        <line num="29" count="108" type="stmt"/>
+        <line num="30" count="432" type="stmt"/>
+        <line num="31" count="432" type="cond" truecount="2" falsecount="0"/>
+        <line num="33" count="108" type="cond" truecount="2" falsecount="0"/>
+        <line num="37" count="104" type="stmt"/>
+      </file>
+    </package>
+  </project>
+</coverage>

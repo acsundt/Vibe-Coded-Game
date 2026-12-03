@@ -1,8 +1,11 @@
 import Cell from './Cell.jsx';
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { COLS, ROWS } from '../game/constants.js';
 
-export default function Board({ board, winningCells, onColumnClick }) {
+export default function Board({ ref, board, winningCells, onColumnClick, activePlayer, exitingDiscs = [], onExitComplete }) {
+  const [hoveredColumn, setHoveredColumn] = useState(null);
+  const [focusedColumn, setFocusedColumn] = useState(null);
+  const selectedColumn = hoveredColumn ?? focusedColumn;
   const id = useId();
   const maskId = `${id}-holes`;
   const faceId = `${id}-face`;
@@ -19,6 +22,9 @@ export default function Board({ board, winningCells, onColumnClick }) {
           row={row}
           disc={board[col][row]}
           isWinning={winning.has(`${col}-${row}`)}
+          isPreview={!!activePlayer && row === ROWS - 1 && col === selectedColumn && !board[col][ROWS - 1]}
+          onHover={setHoveredColumn}
+          onFocusColumn={setFocusedColumn}
           onClick={onColumnClick}
         />
       );
@@ -30,9 +36,20 @@ export default function Board({ board, winningCells, onColumnClick }) {
   }));
 
   return (
-    <div className={winning.size ? 'board won' : 'board'}>
+    <div ref={ref} className={winning.size ? 'board won' : 'board'} aria-busy={exitingDiscs.length > 0}
+      data-player={activePlayer} onMouseLeave={() => setHoveredColumn(null)}>
       <div className="board-playfield">
         <div className="board-cells">{cells}</div>
+        {exitingDiscs.length > 0 && (
+          <div className="falling-discs" aria-hidden="true">
+            {exitingDiscs.map((disc, index) => (
+              <span key={index} className={`disc exiting ${disc.color}`}
+                style={{ left: disc.left, top: disc.top, width: disc.width, height: disc.height,
+                  '--exit-distance': `${disc.distance}px` }}
+                onAnimationEnd={index === exitingDiscs.length - 1 ? onExitComplete : undefined} />
+            ))}
+          </div>
+        )}
         {/* A single perforated front panel occludes discs throughout their fall. */}
         <svg className="board-face" viewBox="0 0 740 640" aria-hidden="true">
           <defs>

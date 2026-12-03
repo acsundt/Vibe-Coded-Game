@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Board from './components/Board.jsx';
 import Scoreboard from './components/Scoreboard.jsx';
 import Status from './components/Status.jsx';
@@ -10,9 +10,18 @@ export default function App() {
   const [game, setGame] = useState(createGame);
   const [score, setScore] = useState(createScore);
   const [message, setMessage] = useState('');
+  const [exitingDiscs, setExitingDiscs] = useState([]);
+  const boardRef = useRef(null);
+
+  // Also clean up if the browser interrupts an animation before animationend.
+  useEffect(() => {
+    if (!exitingDiscs.length) return;
+    const timeout = setTimeout(() => setExitingDiscs([]), 1100);
+    return () => clearTimeout(timeout);
+  }, [exitingDiscs]);
 
   function handleColumnClick(col) {
-    if (isGameOver(game)) return;
+    if (isGameOver(game) || exitingDiscs.length) return;
 
     if (isColumnFull(game, col)) {
       setMessage(`Column ${col} is full. ${PLAYER_NAMES[game.player]}, choose another column.`);
@@ -26,16 +35,28 @@ export default function App() {
 
   // New board, Red moves first again. The score is kept.
   function handlePlayAgain() {
+    const discs = [...boardRef.current.querySelectorAll('.board-cells .disc')].map((disc) => {
+      const { left, top, width, height } = disc.getBoundingClientRect();
+      return {
+        color: disc.classList.contains('yellow') ? 'yellow' : 'red',
+        left, top, width, height,
+        distance: window.innerHeight + Math.max(0, -top) + height,
+      };
+    });
+    setExitingDiscs(discs);
     setGame(createGame());
     setMessage('');
   }
 
   return (
     <main>
-      <h1>Connect Four</h1>
+      <h1>Connect <span>Four</span></h1>
       <Scoreboard score={score} activePlayer={isGameOver(game) ? null : game.player} />
       <Status player={game.player} winner={game.winner} isDraw={game.isDraw} />
-      <Board board={game.board} winningCells={game.winningCells} onColumnClick={handleColumnClick} />
+      <Board ref={boardRef} board={game.board} winningCells={game.winningCells}
+        activePlayer={isGameOver(game) || exitingDiscs.length ? null : game.player}
+        onColumnClick={handleColumnClick} exitingDiscs={exitingDiscs}
+        onExitComplete={() => setExitingDiscs([])} />
       <p className="message" aria-live="polite">{message}</p>
       {isGameOver(game) && (
         <button className="play-again" onClick={handlePlayAgain}>Play again</button>
