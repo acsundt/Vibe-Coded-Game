@@ -9,25 +9,28 @@ const DIRECTIONS = [
   [1, -1], // diagonal going down
 ];
 
-// Counts matching discs from (col, row), not including the start cell.
-function countFrom(board, col, row, colStep, rowStep) {
+// Matching discs in one direction from (col, row), not including the start cell.
+function cellsFrom(board, col, row, colStep, rowStep) {
   const player = board[col][row];
-  let count = 0;
+  const cells = [];
   let c = col + colStep;
   let r = row + rowStep;
   while (c >= 0 && c < COLS && r >= 0 && r < ROWS && board[c][r] === player) {
-    count++;
+    cells.push([c, r]);
     c += colStep;
     r += rowStep;
   }
-  return count;
+  return cells;
 }
 
-// Did the disc just placed at (col, row) make 4 or more in a row?
-export function isWinningMove(board, col, row) {
-  return DIRECTIONS.some(([dc, dr]) =>
-    1 + countFrom(board, col, row, dc, dr) + countFrom(board, col, row, -dc, -dr) >= 4
-  );
+// Every disc in every line of 4 or more made by the disc just placed at (col, row).
+// Returns [col, row] pairs, or an empty list if the move did not win.
+export function findWinningCells(board, col, row) {
+  const winning = DIRECTIONS.flatMap(([dc, dr]) => {
+    const line = [...cellsFrom(board, col, row, dc, dr), ...cellsFrom(board, col, row, -dc, -dr)];
+    return line.length >= 3 ? line : []; // 3 others + the new disc = 4
+  });
+  return winning.length ? [[col, row], ...winning] : [];
 }
 
 export function isBoardFull(board) {

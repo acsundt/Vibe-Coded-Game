@@ -1,8 +1,12 @@
-export default function Cell({ col, row, disc, onClick }) {
+export default function Cell({ col, row, disc, isWinning, onClick }) {
+  const className = ['cell', disc, isWinning && 'winning'].filter(Boolean).join(' ');
+  const winText = isWinning ? ', winning disc' : '';
+
   return (
     <button
-      className={disc ? `cell ${disc}` : 'cell'}
-      aria-label={`Column ${col}, row ${row}: ${disc ?? 'empty'}`}
+      className={className}
+      style={{ '--fall': 6 - row }}
+      aria-label={`Column ${col}, row ${row}: ${disc ?? 'empty'}${winText}`}
       onClick={() => onClick(col)}
     />
   );

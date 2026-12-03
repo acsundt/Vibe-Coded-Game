@@ -44,7 +44,7 @@ function almostDrawnGame() {
   );
   const lastColor = board[6][5];
   board[6][5] = null;
-  return { board, player: lastColor, winner: null, isDraw: false };
+  return { board, player: lastColor, winner: null, isDraw: false, winningCells: [] };
 }
 
 describe('win and draw', () => {
@@ -82,5 +82,29 @@ describe('win and draw', () => {
     const game = dropDisc(start, 6);
     expect(game.winner).toBe(start.player);
     expect(game.isDraw).toBe(false);
+  });
+});
+
+describe('winning-line highlight', () => {
+  const sorted = (cells) => cells.map(String).sort();
+
+  it('lists the four discs of a winning line', () => {
+    const game = play([3, 3, 4, 4, 5, 5, 6]);
+    expect(sorted(game.winningCells)).toEqual(['3,0', '4,0', '5,0', '6,0']);
+  });
+
+  it('lists every disc when the line is longer than four', () => {
+    const game = play([0, 0, 1, 1, 2, 2, 4, 4, 5, 5, 3]);
+    expect(game.winningCells).toHaveLength(6);
+  });
+
+  it('lists both lines when one move makes two', () => {
+    const start = createGame();
+    // Dropping in column 3 completes the bottom row and a diagonal at once.
+    for (const [col, row] of [[0, 0], [1, 0], [2, 0], [2, 1], [1, 2], [0, 3]]) {
+      start.board[col][row] = 'red';
+    }
+    const game = dropDisc(start, 3);
+    expect(sorted(game.winningCells)).toEqual(['0,0', '0,3', '1,0', '1,2', '2,0', '2,1', '3,0']);
   });
 });

@@ -1,6 +1,6 @@
 // Game rules only: no React and no page code in this file.
 import { COLS, ROWS, RED, YELLOW } from './constants.js';
-import { isWinningMove, isBoardFull } from './winner.js';
+import { findWinningCells, isBoardFull } from './winner.js';
 
 // board[col][row]; col 0 is leftmost, row 0 is the BOTTOM
 export function createGame() {
@@ -9,6 +9,7 @@ export function createGame() {
     player: RED, // Red moves first
     winner: null, // RED or YELLOW once someone wins
     isDraw: false,
+    winningCells: [], // [col, row] pairs to highlight
   };
 }
 
@@ -30,12 +31,14 @@ export function dropDisc(game, col) {
   board[col][row] = game.player;
 
   // Check for a win first: the 42nd disc can win, and that is not a draw.
-  const winner = isWinningMove(board, col, row) ? game.player : null;
+  const winningCells = findWinningCells(board, col, row);
+  const winner = winningCells.length ? game.player : null;
 
   return {
     board,
     player: game.player === RED ? YELLOW : RED,
     winner,
+    winningCells,
     isDraw: winner === null && isBoardFull(board),
   };
 }

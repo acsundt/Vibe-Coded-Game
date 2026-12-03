@@ -29,4 +29,16 @@ describe('App', () => {
     expect(screen.getByText('Red wins!')).toBeTruthy();
     expect(screen.getByLabelText('Column 0, row 0: empty')).toBeTruthy();
   });
+
+  it('keeps the score when playing again, with Red moving first', () => {
+    render(<App />);
+    for (const col of [3, 3, 4, 4, 5, 5, 6]) {
+      fireEvent.click(screen.getByLabelText(new RegExp(`^Column ${col}, row 5`)));
+    }
+    fireEvent.click(screen.getByText('Play again'));
+    expect(screen.getByLabelText('Red score: 1')).toBeTruthy();
+    expect(screen.getByLabelText('Yellow score: 0')).toBeTruthy();
+    expect(screen.getByLabelText('Column 3, row 0: empty')).toBeTruthy();
+    expect(screen.getByText("Red's turn")).toBeTruthy();
+  });
 });
