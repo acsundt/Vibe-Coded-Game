@@ -1,0 +1,7 @@
+body { font-family: system-ui, sans-serif; text-align: center; background: #f4f4f4; color: #222; }
+.board { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: min(456px, 90vw);
+         margin: 0 auto; padding: 10px; background: #1d4ed8; border-radius: 10px; }
+.cell { width: 100%; aspect-ratio: 1; border: 0; border-radius: 50%; background: #fff; cursor: pointer; padding: 0; }
+.cell.red { background: #dc2626; }
+.cell.yellow { background: #facc15; }
+.message { min-height: 1.5em; color: #b91c1c; }

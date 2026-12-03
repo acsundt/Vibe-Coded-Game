@@ -1,0 +1,23 @@
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import App from './App.jsx';
+
+afterEach(cleanup);
+
+const clickColumn0 = () => fireEvent.click(screen.getByLabelText(/^Column 0, row 5/));
+
+describe('App', () => {
+  it('drops a disc to the bottom and passes the turn', () => {
+    render(<App />);
+    clickColumn0();
+    expect(screen.getByLabelText('Column 0, row 0: red')).toBeTruthy();
+    expect(screen.getByText("Yellow's turn")).toBeTruthy();
+  });
+
+  it('rejects a full column without losing the turn', () => {
+    render(<App />);
+    for (let i = 0; i < 7; i++) clickColumn0();
+    expect(screen.getByText('Column 0 is full. Red, choose another column.')).toBeTruthy();
+    expect(screen.getByText("Red's turn")).toBeTruthy();
+  });
+});
